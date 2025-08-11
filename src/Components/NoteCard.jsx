@@ -1,49 +1,49 @@
-import { useState } from "react";
+import { useContext, useState } from 'react';
+import NotesContext from '../COntext/NotesContextProvider';
 
 const NoteCard = ({ note }) => {
-  const [isExpanded, setIsExpanded] = useState(false);
-
-  const toggleContent = () => {
-    setIsExpanded(!isExpanded);
-  };
+  const { deleteNote } = useContext(NotesContext);
+  const [showFull, setShowFull] = useState(false);
 
   return (
-    <div className="bg-green-50 border border-gray-200 max-w-xs h-80 my-auto mx-4 p-4 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300">
-      
-      {/* Titel */}
-      <div className="bg-green-200 px-4 py-3 border-b border-gray-300">
-        <h2 className="text-lg font-bold text-gray-800 truncate">{note.title}</h2>
-      </div>
-
-      {/* Kategorie */}
-      <div className="px-4 py-2 border-b border-gray-200">
-        <span className="inline-block text-sm font-medium text-blue-600 bg-blue-100 px-2 py-1 rounded">
-          {note.category}
-        </span>
-      </div>
-
-      {/* Content mit Scroll-Option */}
-      <div
-        className={`px-4 py-4 text-gray-700 text-sm whitespace-pre-line mt-2 rounded-md ${
-          isExpanded ? "overflow-y-auto h-32" : "overflow-hidden h-24"
-        } transition-all duration-300`}
-        onClick={toggleContent}
-      >
-        {note.content}
-      </div>
-
-      {/* Show More/Less */}
-      {note.content.length > 100 && (
-        <div
-          className="text-sm text-blue-500 cursor-pointer mt-2 hover:underline text-right"
-          onClick={toggleContent}
-        >
-          {isExpanded ? "Show Less" : "Show More"}
+    <div
+      className={`bg-yellow-100 p-4 rounded shadow flex flex-col justify-between transition-all duration-300 ${
+        showFull ? 'h-auto' : 'h-64'
+      }`}
+    >
+      <div>
+        <h3 className="text-lg font-bold">{note.title}</h3>
+        <p className="text-sm text-gray-600">{note.category}</p>
+        <div className="mt-2">
+          <p
+            className={`text-gray-800 whitespace-pre-wrap text-sm overflow-hidden ${
+              showFull ? '' : 'max-h-24'
+            }`}
+          >
+            {note.content}
+          </p>
+          {note.content.length > 120 && (
+            <button
+              onClick={() => setShowFull(!showFull)}
+              className="text-blue-700 underline text-sm mt-1"
+            >
+              {showFull ? 'show less' : 'show more'}
+            </button>
+          )}
         </div>
-      )}
+      </div>
+      <button
+        onClick={() => {
+          if (confirm('Are you sure')) {
+            deleteNote(note.id);
+          }
+        }}
+        className="mt-3 bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 self-start"
+      >
+       Delete
+      </button>
     </div>
   );
 };
 
 export default NoteCard;
-
