@@ -11,7 +11,7 @@ form {
 }
 footer {
   
-    background: linear-gradient(to right, #e0d7ff, #6a1b9a, #0d47a1, #000);
+    background: linear-gradient(to bottom, #b2fefa, #0ed2f7, #000046);
     width: fit-content;
     color: #cb2121;
     padding: 8px;
@@ -19,9 +19,5 @@ footer {
     border-radius:12px;
     font-family: 'Segoe UI', sans-serif;
     transition: all 0.3s ease;
-
-
-
-
-
 }
+

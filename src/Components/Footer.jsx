@@ -15,7 +15,7 @@ const Footer = () => {
         <footer>
             <p>
               <span> 
-                © Parkstern Ltd. {date.toLocaleDateString().replaceAll('.','/')} - {date.toLocaleTimeString()}
+                © Damian Ltd. {date.toLocaleDateString().replaceAll('.','/')} - {date.toLocaleTimeString()}
               </span>
             </p>
         </footer>
